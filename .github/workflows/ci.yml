@@ -33,4 +33,11 @@ jobs:
 
       - name: Build de la imagen Docker
         run: docker build -t pipeline-verde .
-        
+
+      - name: Pruebas E2E sobre el contenedor
+        run: |
+          docker run -d -p 3000:3000 --name app pipeline-verde
+          sleep 3
+          curl --fail http://localhost:3000/health
+          curl --fail http://localhost:3000/tareas
+          
