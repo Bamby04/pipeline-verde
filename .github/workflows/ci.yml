@@ -30,4 +30,7 @@ jobs:
 
       - name: Revisar dependencias vulnerables
         run: npm audit --audit-level=high
+
+      - name: Build de la imagen Docker
+        run: docker build -t pipeline-verde .
         

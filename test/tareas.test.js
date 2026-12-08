@@ -18,4 +18,10 @@ describe('API de tareas', () => {
     const res = await request(app).post('/tareas').send({ titulo: '' });
     expect(res.status).toBe(400);
   });
+    test('GET /health responde ok', async () => {
+    const res = await request(app).get('/health');
+    expect(res.status).toBe(200);
+    expect(res.body.status).toBe('ok');
+  });
+
 });

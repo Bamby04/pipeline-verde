@@ -29,4 +29,8 @@ app.post('/tareas', (req, res) => {
   res.status(201).json(tarea);
 });
 
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', uptime: process.uptime() });
+});
+
 module.exports = app;
