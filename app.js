@@ -1,4 +1,5 @@
 const express = require('express');
+
 const app = express();
 app.use(express.json());
 
@@ -16,10 +17,16 @@ app.get('/tareas', (req, res) => {
 });
 
 app.post('/tareas', (req, res) => {
-  const tarea = { id: tareas.length + 1, titulo: req.body.titulo, hecha: false };
+  const titulo = String(req.body?.titulo ?? '').trim();
+
+  if (!titulo) {
+    return res.status(400).json({ error: 'El titulo es obligatorio' });
+  }
+
+  const tarea = { id: tareas.length + 1, titulo, hecha: false };
   tareas.push(tarea);
   console.log('tarea agregada');
-  res.json(tarea);
+  res.status(201).json(tarea);
 });
 
-app.listen(3000, () => console.log('servidor corriendo'));
+module.exports = app;
